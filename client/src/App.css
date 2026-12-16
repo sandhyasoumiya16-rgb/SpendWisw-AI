@@ -1,0 +1,274 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #080d19;
+  color: #ffffff;
+}
+
+.app {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.navbar {
+  min-height: 78px;
+  padding: 0 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #202a3c;
+}
+
+.navbar h2,
+footer h3 {
+  font-size: 25px;
+  color: #ffffff;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  color: #aab5c8;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.nav-links a:hover {
+  color: #62e6b2;
+}
+
+.hero {
+  max-width: 1200px;
+  margin: auto;
+  padding: 110px 35px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.announcement {
+  display: inline-block;
+  padding: 10px 15px;
+  border: 1px solid #275c4b;
+  border-radius: 30px;
+  color: #62e6b2;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 5vw, 66px);
+  line-height: 1.13;
+  letter-spacing: -2px;
+  margin-bottom: 25px;
+}
+
+.hero h1 span {
+  color: #62e6b2;
+}
+
+.hero-content > p {
+  color: #9aa8bc;
+  font-size: 16px;
+  line-height: 1.9;
+  max-width: 530px;
+  margin-bottom: 32px;
+}
+
+.primary-btn {
+  display: inline-block;
+  background: #62e6b2;
+  color: #07150f;
+  padding: 16px 25px;
+  border-radius: 9px;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.primary-btn:hover {
+  background: #8cf3cb;
+  transform: translateY(-2px);
+}
+
+.trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 35px;
+  color: #aab5c8;
+  font-size: 12px;
+}
+
+.visual-card {
+  padding: 35px;
+  background: linear-gradient(145deg, #18243a, #101a2c);
+  border: 1px solid #30405a;
+  border-radius: 20px;
+  box-shadow: 0 25px 80px #00000055;
+}
+
+.visual-card > span {
+  color: #aab5c8;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.visual-card h2 {
+  font-size: 48px;
+  margin: 20px 0 35px;
+}
+
+.savings-box {
+  padding: 22px;
+  background: #15392f;
+  border: 1px solid #28674e;
+  border-radius: 12px;
+}
+
+.savings-box span {
+  color: #9eeacb;
+  font-size: 13px;
+}
+
+.savings-box h3 {
+  color: #62e6b2;
+  font-size: 35px;
+  margin-top: 10px;
+}
+
+.visual-card small {
+  display: block;
+  color: #8290a5;
+  margin-top: 20px;
+}
+
+.features {
+  padding: 80px 8%;
+  background: #0d1524;
+  text-align: center;
+}
+
+.features > h2 {
+  font-size: 34px;
+  margin-bottom: 45px;
+}
+
+.feature-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  text-align: left;
+}
+
+.feature-grid article {
+  background: #131f33;
+  padding: 30px;
+  border: 1px solid #283850;
+  border-radius: 14px;
+}
+
+.feature-grid h3 {
+  color: #62e6b2;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.feature-grid p {
+  color: #aab5c8;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.optimizer {
+  padding: 85px 20px;
+  text-align: center;
+}
+
+.optimizer h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.optimizer p {
+  color: #aab5c8;
+  margin-bottom: 28px;
+}
+
+.optimizer button {
+  background: #62e6b2;
+  border: none;
+  padding: 16px 25px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+footer {
+  padding: 35px 8%;
+  border-top: 1px solid #202a3c;
+  text-align: center;
+}
+
+footer h3 {
+  margin-bottom: 12px;
+}
+
+footer p,
+footer small {
+  display: block;
+  color: #9aa8bc;
+  margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 20px;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 65px 22px;
+    gap: 45px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features {
+    padding: 60px 20px;
+  }
+
+  .trust-row {
+    gap: 12px;
+  }
+}

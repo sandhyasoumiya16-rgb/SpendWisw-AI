@@ -171,6 +171,7 @@ function Optimizer() {
     { name: 'Caching', value: results.reduce((sum, item) => sum + item.levers.caching, 0) },
     { name: 'Batch', value: results.reduce((sum, item) => sum + item.levers.batch, 0) },
     { name: 'Routing', value: results.reduce((sum, item) => sum + item.levers.routing, 0) },
+    { name: 'Committed capacity', value: results.reduce((sum, item) => sum + item.levers.committed, 0) },
   ] : [], [results])
 
   const addWorkload = () => setWorkloads((previous) => [
@@ -310,7 +311,7 @@ function Optimizer() {
             ))}
 
             <article className="chart-card">
-              <h3>Savings by lever</h3>
+              <h3>Savings by lever (applied in order)</h3>
               <div className="lever-chart" role="img" aria-label="Estimated savings by optimization lever">
                 {leverChart.map((lever) => {
                   const largestSaving = Math.max(...leverChart.map((item) => item.value), 1)

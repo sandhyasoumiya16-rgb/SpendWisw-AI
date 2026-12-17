@@ -13,7 +13,7 @@ npm install --prefix client
 Configure the server-only LLM key in the API terminal:
 
 ```powershell
-$env:LLM_API_KEY="your OpenAI API key"
+$env:GEMINI_API_KEY="your Gemini API key"
 npm run api
 ```
 
@@ -23,7 +23,7 @@ In another terminal, run the web app:
 npm run dev
 ```
 
-Open the Vite URL printed in the terminal. The intake API listens on port `3001` and Vite proxies `/api` to it. Without `LLM_API_KEY`, AI extraction reports that it is unavailable and the manual workload form remains usable.
+Open the Vite URL printed in the terminal. The intake API listens on port `3001` and Vite proxies `/api` to it. Without `GEMINI_API_KEY`, AI extraction reports that it is unavailable and the manual workload form remains usable.
 
 ```bash
 npm test
@@ -33,9 +33,13 @@ npm run build
 npm run dev
 ```
 
-Deploy the `client` directory with Vite configuration enabled.
+## Vercel deployment
 
-Environment variables: `LLM_API_KEY` is optional for manual-only usage and must be set only in the API server environment. Never expose it through `VITE_*` variables or client code. `API_PORT` optionally changes the API server port (default `3001`).
+The Vercel API function is available at `/api/intake`. The deployment config supports the repository root, and `client/api/intake.mjs` supports deployments configured with `client` as the Root Directory. Set `GEMINI_API_KEY` in the Vercel project's Environment Variables for every environment where extraction should work, then redeploy. The key must never be added to client code or a `VITE_*` variable.
+
+Without that key, the site still supports manual workload entry; plain-English extraction returns a configuration message instead of calculating or silently fabricating results. The local Vite proxy continues to forward `/api` to the local intake server.
+
+Environment variables: `GEMINI_API_KEY` is optional for manual-only usage and must be set only in the API server environment. Never expose it through `VITE_*` variables or client code. `API_PORT` optionally changes the API server port (default `3001`).
 
 ## Decisions
 

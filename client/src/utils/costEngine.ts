@@ -110,6 +110,10 @@ export const modelCatalog: ModelPrice[] = [
 ]
 
 export function calculateMonthlyCost(workload: CostInput): CostResult {
+  if (workload.routingShare !== undefined &&
+      (!Number.isFinite(workload.routingShare) || workload.routingShare < 0 || workload.routingShare > 1)) {
+    throw new Error('Routing share must be between 0 and 1.')
+  }
   if (!Number.isFinite(workload.requests) || workload.requests < 0 ||
       !Number.isFinite(workload.inputTokens) || workload.inputTokens < 0 ||
       !Number.isFinite(workload.outputTokens) || workload.outputTokens < 0 ||
@@ -122,6 +126,9 @@ export function calculateMonthlyCost(workload: CostInput): CostResult {
     item.provider === workload.provider && item.model === workload.model,
   )
   if (!current) throw new Error(`Pricing is not available for ${workload.model}.`)
+  if (!current.supportedTasks.includes(workload.task)) {
+    throw new Error(`${workload.model} is not listed for ${workload.task} workloads.`)
+  }
 
   const tierRank = (tier: ModelPrice['qualityTier']) => tier === 'frontier' ? 3 : tier === 'mid' ? 2 : 1
   const qualityFloor = workload.quality === 'frontier' ? 3 : workload.quality === 'good' ? 2 : 1
@@ -129,7 +136,7 @@ export function calculateMonthlyCost(workload: CostInput): CostResult {
   const candidates = modelCatalog
     .filter((item) => item.supportedTasks.includes(workload.task))
     .filter((item) => tierRank(item.qualityTier) >= qualityFloor)
-    .sort((a, b) => (a.input + a.output) - (b.input + b.output))
+    .sort((a, b) => calculateListCost(workload, a) - calculateListCost(workload, b))
 
   const alternatives = candidates.slice(0, 3).map((item) => {
     const cost = calculateListCost(workload, item)
@@ -167,9 +174,10 @@ export function calculateMonthlyCost(workload: CostInput): CostResult {
   const baseAfterDowngrade = calculateListCost(workload, recommendedPrice)
   const downgrade = Math.max(0, currentCost - baseAfterDowngrade)
 
-  const cacheReadPrice = recommendedPrice.cacheRead ?? recommendedPrice.input * 0.1
   const repeatedInputTokens = workload.requests * workload.inputTokens * (workload.cacheShare / 100)
-  const caching = repeatedInputTokens / 1_000_000 * Math.max(0, recommendedPrice.input - cacheReadPrice)
+  const caching = recommendedPrice.cacheRead === undefined
+    ? 0
+    : repeatedInputTokens / 1_000_000 * Math.max(0, recommendedPrice.input - recommendedPrice.cacheRead)
 
   const batchEligibleCost = (workload.requests * workload.inputTokens / 1_000_000 * recommendedPrice.input +
     workload.requests * workload.outputTokens / 1_000_000 * recommendedPrice.output) *
@@ -238,9 +246,14 @@ export function validateWorkload(value: unknown): value is CostInput {
     && typeof item.outputTokens === 'number' && Number.isFinite(item.outputTokens) && item.outputTokens >= 0
     && typeof item.cacheShare === 'number' && item.cacheShare >= 0 && item.cacheShare <= 100
     && typeof item.batchShare === 'number' && item.batchShare >= 0 && item.batchShare <= 100
+    && (item.routingShare === undefined ||
+      (typeof item.routingShare === 'number' && Number.isFinite(item.routingShare) &&
+        item.routingShare >= 0 && item.routingShare <= 1))
     && tasks.includes(item.task as TaskType)
     && qualities.includes(item.quality as QualityRequirement)
-    && modelCatalog.some((model) => model.provider === item.provider && model.model === item.model)
+    && modelCatalog.some((model) =>
+      model.provider === item.provider && model.model === item.model &&
+      model.supportedTasks.includes(item.task as TaskType))
 }
 
 export function validateIntakeResponse(value: unknown): value is IntakeResponse {

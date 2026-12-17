@@ -1,10 +1,9 @@
-import { createHash, randomUUID } from 'node:crypto'
 import { createServer } from 'node:http'
+import { fileURLToPath } from 'node:url'
+import { createHash, randomUUID } from 'node:crypto'
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
-
-const port = Number(process.env.API_PORT ?? 3001)
+const port = Number(process.env.PORT ?? process.env.API_PORT ?? 3001)
 const maxDescriptionLength = 3000
 const maxRequestBytes = 12_000
 const requestsPerMinute = 10
@@ -12,13 +11,25 @@ const dailyBudgetUsd = 5
 const reservedCostPerRequestUsd = 0.01
 const maxLines = 8
 const modelPairs = [
-  ['OpenAI', 'GPT-4.1'], ['OpenAI', 'GPT-4.1 mini'], ['OpenAI', 'GPT-4.1 nano'],
-  ['Anthropic', 'Claude Opus 4'], ['Anthropic', 'Claude Sonnet 4'], ['Anthropic', 'Claude Haiku 4.5'],
-  ['Google', 'Gemini 2.5 Pro'], ['Google', 'Gemini 2.5 Flash'], ['Google', 'Gemini 2.5 Flash-Lite'],
-  ['Mistral', 'Mistral Large'], ['Mistral', 'Mistral Medium'], ['Mistral', 'Ministral 3B'],
-  ['DeepSeek', 'DeepSeek V3'], ['DeepSeek', 'DeepSeek R1'], ['DeepSeek', 'DeepSeek Coder V2 Lite'],
-  ['Groq', 'Llama 3.3 70B'], ['Groq', 'Llama 3.1 8B'],
-  ['Together AI', 'Llama 3.3 70B'], ['Together AI', 'Llama 3.1 8B'],
+  ['OpenAI', 'GPT-4.1', ['chat', 'classification', 'summarisation', 'code', 'rag', 'agentic']],
+  ['OpenAI', 'GPT-4.1 mini', ['chat', 'classification', 'summarisation', 'code', 'rag', 'agentic']],
+  ['OpenAI', 'GPT-4.1 nano', ['chat', 'classification', 'summarisation', 'rag']],
+  ['Anthropic', 'Claude Opus 4', ['chat', 'classification', 'summarisation', 'code', 'rag', 'agentic']],
+  ['Anthropic', 'Claude Sonnet 4', ['chat', 'classification', 'summarisation', 'code', 'rag', 'agentic']],
+  ['Anthropic', 'Claude Haiku 4.5', ['chat', 'classification', 'summarisation', 'rag']],
+  ['Google', 'Gemini 2.5 Pro', ['chat', 'summarisation', 'code', 'rag', 'agentic']],
+  ['Google', 'Gemini 2.5 Flash', ['chat', 'classification', 'summarisation', 'code', 'rag', 'agentic']],
+  ['Google', 'Gemini 2.5 Flash-Lite', ['classification', 'summarisation', 'rag']],
+  ['Mistral', 'Mistral Large', ['chat', 'classification', 'summarisation', 'code', 'rag', 'agentic']],
+  ['Mistral', 'Mistral Medium', ['chat', 'classification', 'summarisation', 'code', 'rag']],
+  ['Mistral', 'Ministral 3B', ['classification', 'summarisation', 'rag']],
+  ['DeepSeek', 'DeepSeek V3', ['chat', 'summarisation', 'code', 'rag', 'agentic']],
+  ['DeepSeek', 'DeepSeek R1', ['chat', 'summarisation', 'code', 'rag', 'agentic']],
+  ['DeepSeek', 'DeepSeek Coder V2 Lite', ['code', 'classification']],
+  ['Groq', 'Llama 3.3 70B', ['chat', 'classification', 'summarisation', 'code', 'rag', 'agentic']],
+  ['Groq', 'Llama 3.1 8B', ['chat', 'classification', 'summarisation', 'rag']],
+  ['Together AI', 'Llama 3.3 70B', ['chat', 'classification', 'summarisation', 'code', 'rag', 'agentic']],
+  ['Together AI', 'Llama 3.1 8B', ['chat', 'classification', 'summarisation', 'rag']],
 ]
 
 const providers = [...new Set(modelPairs.map(([provider]) => provider))]
@@ -55,7 +66,7 @@ export const intakeJsonSchema = {
         properties: {
           provider: { type: 'string', enum: providers },
           model: { type: 'string', enum: models },
-          requests: { type: 'number', minimum: 1, maximum: 1_000_000_000_000 },
+          requests: { type: 'integer', minimum: 1, maximum: 1_000_000_000_000 },
           inputTokens: { type: 'number', minimum: 0, maximum: 1_000_000 },
           outputTokens: { type: 'number', minimum: 0, maximum: 1_000_000 },
           task: { type: 'string', enum: tasks },
@@ -71,18 +82,22 @@ export const intakeJsonSchema = {
 
 export function isValidIntakeResponse(value) {
   if (!value || typeof value !== 'object' || !Array.isArray(value.lines) ||
-      value.lines.length < 1 || value.lines.length > maxLines) return false
+      value.lines.length < 1 || value.lines.length > maxLines ||
+      !Object.keys(value).every((field) => field === 'lines')) return false
 
   return value.lines.every((line) => {
     if (!line || typeof line !== 'object') return false
-    if (!modelPairs.some(([provider, model]) => provider === line.provider && model === line.model)) return false
+    if (!modelPairs.some(([provider, model, supportedTasks]) =>
+      provider === line.provider && model === line.model && supportedTasks.includes(line.task))) return false
     if (!tasks.includes(line.task) || !qualities.includes(line.quality)) return false
-    if (!Number.isFinite(line.requests) || line.requests < 1 || line.requests > 1_000_000_000_000) return false
+    if (!Number.isInteger(line.requests) || line.requests < 1 || line.requests > 1_000_000_000_000) return false
     if (!Number.isFinite(line.inputTokens) || line.inputTokens < 0 || line.inputTokens > 1_000_000) return false
     if (!Number.isFinite(line.outputTokens) || line.outputTokens < 0 || line.outputTokens > 1_000_000) return false
     if (!Number.isFinite(line.cacheShare) || line.cacheShare < 0 || line.cacheShare > 100) return false
     if (!Number.isFinite(line.batchShare) || line.batchShare < 0 || line.batchShare > 100) return false
-    if (!Array.isArray(line.inferred) || !line.inferred.every((field) => fields.includes(field))) return false
+    if (!Array.isArray(line.inferred) ||
+        new Set(line.inferred).size !== line.inferred.length ||
+        !line.inferred.every((field) => fields.includes(field))) return false
     return Object.keys(line).every((field) => fields.includes(field) || field === 'inferred')
   })
 }
@@ -183,7 +198,7 @@ async function handleIntake(request, response) {
     return
   }
 
-  const apiKey = process.env.LLM_API_KEY
+  const apiKey = process.env.GEMINI_API_KEY
   if (!apiKey) {
     sendJson(response, 503, { error: 'AI intake is not configured. Continue with the manual workload form.' })
     return
@@ -201,38 +216,41 @@ async function handleIntake(request, response) {
   }
 
   try {
-    const llmResponse = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'gpt-4o-mini',
-        max_tokens: 2000,
-        temperature: 0,
-        response_format: {
-          type: 'json_schema',
-          json_schema: {
-            name: 'workload_intake',
-            strict: true,
-            schema: intakeJsonSchema,
-          },
+    const llmResponse = await fetch(
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
+      {
+        method: 'POST',
+        headers: {
+          'x-goog-api-key': apiKey,
+          'Content-Type': 'application/json',
         },
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: `Extract workload lines from this description:\n${body.description}` },
-        ],
-      }),
-      signal: AbortSignal.timeout(15_000),
-    })
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: systemPrompt }],
+          },
+          contents: [{
+            role: 'user',
+            parts: [{ text: `Extract workload lines from this description:\n${body.description}` }],
+          }],
+          generationConfig: {
+            temperature: 0,
+            maxOutputTokens: 2000,
+            responseMimeType: 'application/json',
+            responseJsonSchema: intakeJsonSchema,
+          },
+        }),
+        signal: AbortSignal.timeout(15_000),
+      },
+    )
 
     if (!llmResponse.ok) {
       sendJson(response, 502, { error: 'The AI provider could not process this description. Continue with the manual form.' })
       return
     }
     const result = await llmResponse.json()
-    const content = result.choices?.[0]?.message?.content
+    const content = result.candidates?.[0]?.content?.parts
+      ?.map((part) => typeof part.text === 'string' ? part.text : '')
+      .join('')
     let extracted
     try {
       extracted = JSON.parse(content)
@@ -263,7 +281,7 @@ export const server = createServer((request, response) => {
 })
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  server.listen(port, '127.0.0.1', () => {
-    console.log(`Intake API listening on http://127.0.0.1:${port}`)
+  server.listen(port, '0.0.0.0', () => {
+    console.log(`Intake server listening on port ${port}`)
   })
 }

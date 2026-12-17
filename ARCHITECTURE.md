@@ -4,7 +4,7 @@
 flowchart LR
   Visitor --> Intake[Plain-English or Manual Intake]
   Intake --> API[Rate-limited Server Intake API]
-  API --> LLM[OpenAI JSON Schema Output]
+  API --> LLM[Gemini JSON Schema Output]
   LLM --> ServerValidation[Server Schema and Domain Validation]
   ServerValidation --> Review[Review and Edit Structured Lines]
   API -->|failure or disabled| Manual[Manual Workload Form]
@@ -19,7 +19,7 @@ flowchart LR
 
 ## Data flow
 
-Plain-English text is sent to the server-side `/api/intake` endpoint. The server calls OpenAI using strict JSON Schema output, checks provider/model pairs and numeric ranges, and returns one to eight workload lines. Every inferred field is marked and editable. If the key is absent or the call times out or returns invalid data, the manual form remains available and no costs are calculated. The deterministic engine separately calculates model costs and recommendations.
+Plain-English text is sent to the server-side `/api/intake` endpoint. The server calls Gemini using structured JSON output, checks provider/model pairs and numeric ranges, and returns one to eight workload lines. Every inferred field is marked and editable. If the key is absent or the call times out or returns invalid data, the manual form remains available and no costs are calculated. The deterministic engine separately calculates model costs and recommendations.
 
 ## Stack choice
 

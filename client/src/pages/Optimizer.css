@@ -414,6 +414,32 @@
   text-align: right;
 }
 
+.calculation-notes {
+  margin: 0 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  padding: 18px 22px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.calculation-notes summary {
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.calculation-notes ol,
+.calculation-notes ul {
+  padding-left: 22px;
+}
+
+.calculation-notes li + li {
+  margin-top: 6px;
+}
+
 .meterline-cta,
 .small-savings {
   border-radius: 14px;

@@ -6,10 +6,5 @@
     "lint": "npm --prefix client run lint",
     "typecheck": "npm --prefix client run typecheck",
     "test": "npm --prefix client test && node --test server/intakeServer.test.mjs"
-  },
-  "dependencies": {
-    "lucide-react": "^1.92.0",
-    "react-router-dom": "^7.18.7",
-    "recharts": "^3.11.3"
   }
 }

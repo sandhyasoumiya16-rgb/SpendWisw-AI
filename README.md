@@ -1,52 +1,136 @@
-# SpendWise AI
+SpendWise AI – LLM Cost Optimizer
 
-SpendWise AI is an LLM workload cost optimizer for engineers and founders who want to understand whether cheaper models, caching, batching, routing, or committed capacity can reduce an API bill. It turns workload inputs into deterministic, explainable monthly and annual savings estimates.
+An AI-powered platform for analyzing, comparing, and optimizing Large Language Model (LLM) costs.
 
-The interface supports multiple workload lines, six or more model providers, plain-English intake with review and inferred-field markers, model comparisons, savings-lever visualization, and report-save flows. Screenshots and demo video: add before final submission.
+🚀 Project Overview
 
-## Quick start
+SpendWise AI helps users estimate, analyze, and optimize the costs of using Large Language Models.
 
-```bash
-npm install --prefix client
-```
+Users can describe their AI workload in plain English, extract workload information using Google Gemini AI, calculate estimated monthly costs, compare models, and explore cost-saving recommendations.
 
-Configure the server-only LLM key in the API terminal:
+✨ Key Features
 
-```powershell
-$env:GEMINI_API_KEY="your Gemini API key"
-npm run api
-```
+1. Gemini AI Workload Intake
 
-In another terminal, run the web app:
+- Convert natural-language descriptions into structured workload information.
+- Extract relevant workload parameters.
+- Use Google Gemini API for AI-powered intake.
 
-```bash
-npm run dev
-```
+2. Manual Workload Entry
 
-Open the Vite URL printed in the terminal. The intake API listens on port `3001` and Vite proxies `/api` to it. Without `GEMINI_API_KEY`, AI extraction reports that it is unavailable and the manual workload form remains usable.
+- Enter workload information manually.
+- Review workload parameters before calculation.
 
-```bash
-npm test
-npm run lint
-npm run typecheck
-npm run build
-npm run dev
-```
+3. LLM Cost Calculator
 
-## Vercel deployment
+- Estimate monthly AI usage costs.
+- Calculate costs using workload information.
+- Compare estimated model expenses.
 
-The Vercel API function is available at `/api/intake`. The deployment config supports the repository root, and `client/api/intake.mjs` supports deployments configured with `client` as the Root Directory. Set `GEMINI_API_KEY` in the Vercel project's Environment Variables for every environment where extraction should work, then redeploy. The key must never be added to client code or a `VITE_*` variable.
+4. Cost Optimization
 
-Without that key, the site still supports manual workload entry; plain-English extraction returns a configuration message instead of calculating or silently fabricating results. The local Vite proxy continues to forward `/api` to the local intake server.
+- Explore alternative models.
+- Identify potential cost savings.
+- Review optimization recommendations.
 
-Environment variables: `GEMINI_API_KEY` is optional for manual-only usage and must be set only in the API server environment. Never expose it through `VITE_*` variables or client code. `API_PORT` optionally changes the API server port (default `3001`).
+5. Model Comparison
 
-## Decisions
+- Compare estimated costs across models.
+- Evaluate different model options for workloads.
 
-1. **React and TypeScript:** they provide typed components and fast iteration for a one-week product build.
-2. **Deterministic cost code:** model math stays outside the LLM boundary so estimates are reproducible and auditable.
-3. **Local fallback intake:** the app remains useful if an LLM provider is unavailable.
-4. **Local persistence:** form state survives reloads without creating a premature authentication or database dependency.
-5. **Explicit lever order:** costs are calculated once from the selected model, caching, batch, routing, and capacity assumptions to avoid double counting.
+6. Report Management
 
-Deployed URL: add the final public deployment URL before submission.
+- Save calculated reports.
+- Generate public demo links.
+- Share reports for review.
+
+🛠️ Technology Stack
+
+- Frontend: React, TypeScript, Vite
+- Backend: Node.js API
+- AI Integration: Google Gemini API
+- Deployment: Vercel
+- Version Control: Git and GitHub
+
+🏗️ Project Structure
+
+Spendwise-AI/
+│
+├── api/
+│   └── intake.mjs
+│
+├── client/
+│   ├── api/
+│   │   └── intake.mjs
+│   ├── server/
+│   │   └── intakeHandler.mjs
+│   ├── package.json
+│   └── vercel.json
+│
+├── package.json
+├── package-lock.json
+├── vercel.json
+└── README.md
+
+⚙️ Installation and Setup
+
+Prerequisites
+
+- Node.js
+- npm
+- Google Gemini API key
+
+1. Clone the repository
+
+git clone https://github.com/sandhyasoumiya16-rgb/SpendWisw-AI.git
+cd Spendwise-AI
+
+2. Install dependencies
+
+npm ci
+npm --prefix client ci
+
+3. Configure Gemini API
+
+Create a Gemini API key through Google AI Studio.
+
+Add the key to Vercel Environment Variables:
+
+GEMINI_API_KEY=your_api_key
+
+Never commit API keys to GitHub or expose them in frontend code.
+
+4. Run the frontend locally
+
+npm --prefix client run dev
+
+5. Build the frontend
+
+npm --prefix client run build
+
+🌐 Live Demo
+
+https://spend-wise-ai-murex.vercel.app/
+
+📂 GitHub Repository
+
+https://github.com/sandhyasoumiya16-rgb/SpendWisw-AI
+
+🔐 Security
+
+- Keep API credentials in secure environment variables.
+- Never expose private API keys in public repositories.
+- Validate workload inputs before processing.
+- Avoid including confidential information in public reports.
+
+🎯 Project Objective
+
+The objective of SpendWise AI is to help developers and businesses make informed decisions about LLM usage by providing cost estimation, model comparisons, and AI-powered optimization recommendations.
+
+👩‍💻 Project Status
+
+Core features implemented and deployed on Vercel.
+
+---
+
+SpendWise AI – Make Smarter AI Spending Decisions.

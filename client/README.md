@@ -1,75 +1,135 @@
-# React + TypeScript + Vite
+SpendWise AI – LLM Cost Optimizer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An AI-powered platform for analyzing, comparing, and optimizing Large Language Model (LLM) costs.
 
-Currently, two official plugins are available:
+🚀 Project Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+SpendWise AI helps users estimate, analyze, and optimize the costs of using Large Language Models.
 
-## React Compiler
+Users can describe their AI workload in plain English, extract workload information using Google Gemini AI, calculate estimated monthly costs, compare models, and explore cost-saving recommendations.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+✨ Key Features
 
-## Expanding the ESLint configuration
+1. Gemini AI Workload Intake
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Convert natural-language descriptions into structured workload information.
+- Extract relevant workload parameters.
+- Use Google Gemini API for AI-powered intake.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+2. Manual Workload Entry
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Enter workload information manually.
+- Review workload parameters before calculation.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+3. LLM Cost Calculator
 
-```
+- Estimate monthly AI usage costs.
+- Calculate costs using workload information.
+- Compare estimated model expenses.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+4. Cost Optimization
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Explore alternative models.
+- Identify potential cost savings.
+- Review optimization recommendations.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+5. Model Comparison
 
-```
+- Compare estimated costs across models.
+- Evaluate different model options for workloads.
+
+6. Report Management
+
+- Save calculated reports.
+- Generate public demo links.
+- Share reports for review.
+
+🛠️ Technology Stack
+
+- Frontend: React, TypeScript, Vite
+- Backend: Node.js API
+- AI Integration: Google Gemini API
+- Deployment: Vercel
+- Version Control: Git and GitHub
+
+🏗️ Project Structure
+
+Spendwise-AI/
+│
+├── api/
+│   └── intake.mjs
+│
+├── client/
+│   ├── api/
+│   │   └── intake.mjs
+│   ├── server/
+│   │   └── intakeHandler.mjs
+│   ├── package.json
+│   └── vercel.json
+│
+├── package.json
+├── package-lock.json
+├── vercel.json
+└── README.md
+
+⚙️ Installation and Setup
+
+Prerequisites
+
+- Node.js
+- npm
+- Google Gemini API key
+
+1. Clone the repository
+
+git clone https://github.com/sandhyasoumiya16-rgb/SpendWisw-AI.git
+cd Spendwise-AI
+
+2. Install dependencies
+
+npm ci
+npm --prefix client ci
+
+3. Configure Gemini API
+
+Create a Gemini API key through Google AI Studio.
+
+Add the key to Vercel Environment Variables:
+
+GEMINI_API_KEY=your_api_key
+
+Never commit API keys to GitHub or expose them in frontend code.
+
+4. Run the frontend locally
+
+npm --prefix client run dev
+
+5. Build the frontend
+
+npm --prefix client run build
+
+🌐 Live Demo
+
+https://spend-wise-ai-murex.vercel.app/
+
+📂 GitHub Repository
+
+https://github.com/sandhyasoumiya16-rgb/SpendWisw-AI
+
+🔐 Security
+
+- Keep API credentials in secure environment variables.
+- Never expose private API keys in public repositories.
+- Validate workload inputs before processing.
+- Avoid including confidential information in public reports.
+
+🎯 Project Objective
+
+The objective of SpendWise AI is to help developers and businesses make informed decisions about LLM usage by providing cost estimation, model comparisons, and AI-powered optimization recommendations.
+
+👩‍💻 Project Status
+
+Core features implemented and deployed on Vercel.
+
+
+SpendWise AI – Make Smarter AI Spending Decisions.

@@ -1,41 +1,96 @@
-## Day 1 — 2026-12-16
-**Hours worked:** 0
-**Shipped today:** Repository audit and baseline build verification.
-**Learned:** The existing app was a frontend prototype without persistence or verified cost logic.
-**Stuck on:** Final assignment dates and user-provided customer evidence were not supplied.
-**Tomorrow:** Implement the deterministic engine and core UI.
+Spendwise AI — Build Log
 
-## Day 2 — 2026-12-16
-**Hours worked:** 0
-**Shipped today:** Multi-provider catalog and optimization calculation structure.
-**Learned:** Lever order must be explicit to avoid caching or batch savings being applied twice.
-**Stuck on:** Public launch infrastructure was not available in this workspace.
-**Tomorrow:** Complete results, validation, tests, and documentation.
+Day 1 — 2026-12-15
 
-## Day 3 — 2026-12-16
-**Hours worked:** 0
-**Shipped today:** Redesigned workload flow, reload persistence, and savings report.
-**Learned:** Small-savings and already-efficient states need explicit messaging.
-**Stuck on:** Real provider conversations and launch credentials remain external inputs.
-**Tomorrow:** Finish tests and CI.
+Hours worked: Approximately 2–2.5 hours
 
-## Day 4 — 2026-12-16
-**Hours worked:** 0
-**Shipped today:** Test runner and cost-engine validation.
-**Learned:** Cheap candidates can change the expected recommendation, so tests should assert constraints rather than provider assumptions.
-**Stuck on:** None.
-**Tomorrow:** Complete required engineering and product documentation.
+Shipped today:
 
-## Day 5 — 2026-12-16
-**Hours worked:** 0
-**Shipped today:** Submission documentation and repository scripts.
-**Learned:** Required business files need evidence and clearly labeled assumptions.
-**Stuck on:** Customer-conversation quotes cannot be invented.
-**Tomorrow:** Final build, lint, test, and review.
+- Created the Spendwise AI project.
+- Completed the initial project setup.
+- Started understanding the project requirements.
 
-## Day 6 — 2026-12-16
-**Hours worked:** 0
-**Shipped today:** Final verification pass.
-**Learned:** A submission should distinguish implemented behavior from future production work.
-**Stuck on:** Deployment, live URL, screenshots, and real customer evidence require user-owned credentials and interviews.
-**Tomorrow:** Publish and replace placeholder evidence.
+Learned: Understood the initial project structure and the purpose of an LLM cost optimization tool.
+
+Stuck on: Initial setup and understanding the project requirements.
+
+Tomorrow: Continue developing the core features of Spendwise AI.
+
+---
+
+Day 2 — 2026-12-16
+
+Hours worked: 3 hours (8:30 PM–11:30 PM)
+
+Shipped today:
+
+- Continued developing Spendwise AI.
+- Worked on the core cost calculation and optimization features.
+- Improved workload input and cost estimation functionality.
+
+Learned: Understood how workload inputs and model pricing affect estimated LLM costs.
+
+Stuck on: Understanding and correcting calculation issues.
+
+Tomorrow: Continue improving the optimizer and AI intake features.
+
+---
+
+Day 3 — 2026-12-17
+
+Hours worked: 2.5 hours
+
+Shipped today:
+
+- Fixed project errors and improved application functionality.
+- Integrated Gemini AI intake functionality.
+- Worked on deployment configuration.
+- Updated project documentation.
+
+Learned: Understood how AI integration, deployment configuration, and debugging work together in a web application.
+
+Stuck on: Resolving technical errors and ensuring deployment works correctly.
+
+Tomorrow: Continue submission documentation, testing, and final improvements.
+
+---
+
+Day 4 — 2026-12-18
+
+Hours worked: Approximately 0.5 hours (estimated; update after finishing today's work).
+
+Shipped today: Continued working on project submission preparation and build log corrections.
+
+Learned: Understood the importance of maintaining an accurate development record.
+
+Stuck on: Completing the remaining submission requirements.
+
+Tomorrow: Continue preparing the required project documentation and testing.
+
+---
+
+Day 5 — 2026-12-19
+
+Hours worked: To be updated.
+
+Shipped today: To be updated.
+
+Learned: To be updated.
+
+Stuck on: To be updated.
+
+Tomorrow: Continue final project preparation.
+
+---
+
+Day 6 — 2026-12-20
+
+Hours worked: To be updated.
+
+Shipped today: To be updated.
+
+Learned: To be updated.
+
+Stuck on: To be updated.
+
+Tomorrow: Complete the final submission review.

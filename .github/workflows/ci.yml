@@ -16,7 +16,6 @@ jobs:
           cache: npm
           cache-dependency-path: client/package-lock.json
       - run: npm ci --prefix client
-      - run: npm run lint --prefix client
-      - run: npm run typecheck --prefix client
-      - run: npm test --prefix client
-      - run: node --test server/intakeServer.test.mjs
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test

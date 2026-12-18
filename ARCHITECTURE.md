@@ -1,34 +1,65 @@
-# Architecture
+# System Architecture
+
+This document describes the implemented application and separates it from the work needed for higher-volume, persistent report delivery.
+
+## Current system
 
 ```mermaid
-flowchart LR
-  Visitor --> Intake[Plain-English or Manual Intake]
-  Intake --> API[Rate-limited Server Intake API]
-  API --> LLM[Gemini JSON Schema Output]
-  LLM --> ServerValidation[Server Schema and Domain Validation]
-  ServerValidation --> Review[Review and Edit Structured Lines]
-  API -->|failure or disabled| Manual[Manual Workload Form]
-  Manual --> Review
-  Review --> ClientValidation[Client Schema Validation]
-  ClientValidation --> Engine[Deterministic Cost Engine]
-  Engine --> Report[Totals, Alternatives, and Lever Chart]
-  Report --> Lead[Optional Lead Capture]
-  Lead --> Storage[Report and Lead Storage]
-  Report --> PublicURL[Public Report URL]
+flowchart TD
+  User --> Web["React + TypeScript client<br/>Vite build / Vercel static hosting"]
+  Web --> Manual["Manual workload entry"]
+  Web -->|optional description| Intake["POST /api/intake"]
+  Intake --> Vercel["Vercel API route<br/>api/intake.mjs"]
+  Vercel --> Handler["client/server/intakeHandler.mjs<br/>limits + schema/domain validation"]
+  Handler -->|server-side API key| Gemini["Google Gemini<br/>structured workload extraction"]
+  Gemini --> Handler
+  Handler -->|editable extracted lines| Web
+  Manual --> Engine["Browser cost engine<br/>static modelCatalog"]
+  Web --> Engine
+  Engine --> Results["Costs, alternatives,<br/>savings and lever chart"]
+  Results -->|workloads, saved report and lead details| Local["Browser localStorage"]
+  Results -. "generates ID URL only;<br/>not backed by a public report API" .-> DemoLink["Demo link"]
+
+  subgraph LocalDevelopment["Local development"]
+    Vite["Vite dev server"] -->|/api proxy| Node["server/intakeServer.mjs<br/>Node HTTP server"]
+    Node -->|optional description| Gemini
+  end
 ```
 
-## Data flow
+## Plain-English data flow
 
-Plain-English text is sent to the server-side `/api/intake` endpoint. The server calls Gemini using structured JSON output, checks provider/model pairs and numeric ranges, and returns one to eight workload lines. Every inferred field is marked and editable. If the key is absent or the call times out or returns invalid data, the manual form remains available and no costs are calculated. The deterministic engine separately calculates model costs and recommendations.
+The browser serves the Home and Optimizer pages. A user can enter workload values manually or choose optional plain-English intake. For AI intake, the client sends the description to `/api/intake`; the Vercel route delegates to the shared handler, which applies request limits, calls Gemini using the server-side `GEMINI_API_KEY`, and validates the returned JSON and provider/model/task combinations. The client presents extracted fields for review and editing. Failure leaves manual entry available.
 
-## Stack choice
+When the user calculates, TypeScript code in `client/src/utils/costEngine.ts` uses the in-code model catalog to calculate costs and recommendations in the browser. Cost calculation does not call an LLM. Workloads, and reports/contact details when saved, are written to browser `localStorage`. The save flow also displays a URL with a report ID, but there is no server-side report store or route that retrieves a report by that ID; it is not a reliable public sharing feature.
 
-React and TypeScript run on Vite. A small Node HTTP server owns the LLM key and serves the intake endpoint; Vite proxies `/api` during local development. Local Storage is used for form and demo-report persistence. Production report storage and transactional email still require integrations before launch.
+In local development, Vite proxies `/api` to the Node HTTP server on port 3001. At the repository root, `api/intake.mjs` re-exports the client API handler for Vercel deployments; the client API entry also delegates to the same intake handler.
 
-## Cost and latency bounds
+## Technology choices
 
-Cost calculations run locally and make no paid API calls. Intake accepts at most 3,000 characters, is limited to 10 requests per IP per minute, times out after 15 seconds, and reserves at most $5/day using a persisted $0.01 reservation per call. Missing key, provider failure, timeout, or schema failure falls back to manual entry. The budget counter is single-process; a horizontally scaled deployment should move this reservation to a shared atomic store and set a matching provider-side spend cap.
+- **React and TypeScript** provide the interactive workload form, typed catalog/calculation code, and results interface. React Router's hash routing works with static hosting.
+- **Vite** runs the client development server, proxies the local API, and builds static assets for Vercel.
+- **Browser-side deterministic calculation** keeps report math repeatable and avoids a backend or paid AI call for every calculation. The catalog is static code, not a live pricing feed.
+- **Node.js ES modules and Vercel functions** keep the Gemini credential on the server side and isolate the optional intake API from the static frontend. The local Node HTTP server exercises the same general intake behavior during development.
+- **Gemini structured output** is used only to turn a description into editable workload fields; it does not calculate costs or select savings recommendations.
 
-## Handling 10,000 reports per day
+The implementation has no Express application, report database, authentication system, shared cache, job queue, or server-side calculation endpoint. Report and lead persistence is browser-local.
 
-Move report and lead storage to managed Postgres, cache model and price metadata, generate public reports server-side, put calculation behind an idempotent endpoint, run the chart in the browser, and add CDN caching for public report pages. Add queue-backed transactional email and price alerts. Use provider-level rate limits plus per-IP limits, and retain only the minimum necessary lead fields.
+## Bounded LLM cost and latency
+
+The intake handler accepts descriptions of at most 3,000 characters, rejects request bodies larger than 12,000 bytes, requests at most 2,000 output tokens, and aborts the Gemini request after 15 seconds. The client has a 16-second timeout. The handler also applies a 10-requests-per-minute IP counter and reserves $0.01 per request against a $5 daily budget. That is a nominal maximum of 500 reservations per budget state per day, not a guaranteed provider bill.
+
+These are application-side safeguards, not global production limits: the rate counter and budget queue are process-local, and Vercel stores budget files under instance-local temporary storage that may reset. Multiple instances do not share an atomic cap. The Gemini intake model has no price in the cost catalog, so the reservation is not a verified per-call cost. Cost calculations in the browser make no LLM calls; no production load or latency benchmark is claimed here.
+
+## Path to 10,000 reports per day
+
+Ten thousand reports per day averages about 0.12 reports per second if evenly distributed, but real peak traffic and concurrency must be measured. Today, manual calculations run in each visitor's browser, so report volume does not translate directly into 10,000 server calculation requests. The current demo cannot reliably persist or serve that many shared reports.
+
+To support 10,000 saved reports per day:
+
+1. Continue serving the compiled client as cacheable static assets through the hosting CDN; keep user-specific reports and contact data out of shared caches.
+2. Add a validated, idempotent report API and durable managed database with indexes, retention/deletion rules, and appropriately protected or expiring share links. Replace browser-only persistence before promising cross-device report access.
+3. Move rate limiting and AI budget reservations to a shared atomic service. Set a global quota based on verified Gemini pricing and the business's spend limit; keep manual intake available during quota exhaustion or provider failure.
+4. If AI intake volume or provider concurrency becomes a bottleneck, cap it separately from report calculations and use backpressure or a queue for work that can be asynchronous. Add a queue-backed email service only if report delivery or alerts are implemented.
+5. Load-test expected peak traffic and database/API paths; monitor latency, errors, queue depth, and spend before claiming the target is met.
+
+These are scale recommendations, not capabilities currently deployed or tested.

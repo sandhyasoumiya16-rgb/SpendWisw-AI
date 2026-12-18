@@ -1,136 +1,75 @@
-SpendWise AI – LLM Cost Optimizer
+# SpendWise AI
 
-An AI-powered platform for analyzing, comparing, and optimizing Large Language Model (LLM) costs.
+SpendWise AI estimates monthly LLM API costs from workload assumptions, compares models, and illustrates possible savings with deterministic calculations. It is designed for developers and platform or ML engineering teams who need to evaluate LLM usage costs before changing models or providers.
 
-🚀 Project Overview
+## Demo video
 
-SpendWise AI helps users estimate, analyze, and optimize the costs of using Large Language Models.
+**Pending:** Add the demo video link here after recording; no demo video is available yet.
 
-Users can describe their AI workload in plain English, extract workload information using Google Gemini AI, calculate estimated monthly costs, compare models, and explore cost-saving recommendations.
+## Screenshots
 
-✨ Key Features
+![SpendWise AI homepage](screenshots/homepage.png)
 
-1. Gemini AI Workload Intake
+![Workload entry form](screenshots/workload.png)
 
-- Convert natural-language descriptions into structured workload information.
-- Extract relevant workload parameters.
-- Use Google Gemini API for AI-powered intake.
+![Cost estimate and recommendations](screenshots/result.png)
 
-2. Manual Workload Entry
+## Features
 
-- Enter workload information manually.
-- Review workload parameters before calculation.
+- Enter workload details manually or use optional Gemini-powered plain-English intake.
+- Review and edit extracted workload fields before calculating.
+- Compare estimated costs and model alternatives using a static pricing catalog.
+- Review modeled optimization levers; estimates do not execute provider routing or guarantee savings.
+- Workloads and saved demo reports are stored in browser `localStorage`. The current app does not provide server-backed report sharing.
 
-3. LLM Cost Calculator
+## Installation and local running
 
-- Estimate monthly AI usage costs.
-- Calculate costs using workload information.
-- Compare estimated model expenses.
+Prerequisites: Node.js and npm.
 
-4. Cost Optimization
+From the repository root, install the client dependencies:
 
-- Explore alternative models.
-- Identify potential cost savings.
-- Review optimization recommendations.
+```sh
+npm ci --prefix client
+```
 
-5. Model Comparison
+For AI intake, set `GEMINI_API_KEY` in the environment and start the local API in one terminal. PowerShell example:
 
-- Compare estimated costs across models.
-- Evaluate different model options for workloads.
+```powershell
+$env:GEMINI_API_KEY = "your_api_key"
+npm run api
+```
 
-6. Report Management
+In a second terminal, start the Vite development server:
 
-- Save calculated reports.
-- Generate public demo links.
-- Share reports for review.
+```sh
+npm run dev
+```
 
-🛠️ Technology Stack
+Vite proxies `/api` requests to the local Node server on port 3001. Manual entry and cost calculations work without a Gemini key; plain-English intake will be unavailable. To create a production build, run:
 
-- Frontend: React, TypeScript, Vite
-- Backend: Node.js API
-- AI Integration: Google Gemini API
-- Deployment: Vercel
-- Version Control: Git and GitHub
+```sh
+npm run build
+```
 
-🏗️ Project Structure
+## Environment variables
 
-Spendwise-AI/
-│
-├── api/
-│   └── intake.mjs
-│
-├── client/
-│   ├── api/
-│   │   └── intake.mjs
-│   ├── server/
-│   │   └── intakeHandler.mjs
-│   ├── package.json
-│   └── vercel.json
-│
-├── package.json
-├── package-lock.json
-├── vercel.json
-└── README.md
+- `GEMINI_API_KEY` — optional for manual-only use; required to enable Gemini workload extraction. Keep it server-side and never expose it in frontend code.
+- `PORT` or `API_PORT` — optional local API port override; defaults to `3001`, with `PORT` taking precedence.
 
-⚙️ Installation and Setup
+## Deployment
 
-Prerequisites
+1. Import the GitHub repository into Vercel and keep the project root set to the repository root.
+2. The root `vercel.json` configures `npm ci --prefix client`, `npm --prefix client run build`, and `client/dist` as the output directory.
+3. Add `GEMINI_API_KEY` in Vercel Project Settings → Environment Variables if production AI intake is required, then redeploy.
 
-- Node.js
-- npm
-- Google Gemini API key
+Live deployed application: [https://spend-wise-ai-murex.vercel.app/](https://spend-wise-ai-murex.vercel.app/)
 
-1. Clone the repository
+Source repository: [sandhyasoumiya16-rgb/SpendWisw-AI](https://github.com/sandhyasoumiya16-rgb/SpendWisw-AI)
 
-git clone https://github.com/sandhyasoumiya16-rgb/SpendWisw-AI.git
-cd Spendwise-AI
+## Decisions
 
-2. Install dependencies
-
-npm ci
-npm --prefix client ci
-
-3. Configure Gemini API
-
-Create a Gemini API key through Google AI Studio.
-
-Add the key to Vercel Environment Variables:
-
-GEMINI_API_KEY=your_api_key
-
-Never commit API keys to GitHub or expose them in frontend code.
-
-4. Run the frontend locally
-
-npm --prefix client run dev
-
-5. Build the frontend
-
-npm --prefix client run build
-
-🌐 Live Demo
-
-https://spend-wise-ai-murex.vercel.app/
-
-📂 GitHub Repository
-
-https://github.com/sandhyasoumiya16-rgb/SpendWisw-AI
-
-🔐 Security
-
-- Keep API credentials in secure environment variables.
-- Never expose private API keys in public repositories.
-- Validate workload inputs before processing.
-- Avoid including confidential information in public reports.
-
-🎯 Project Objective
-
-The objective of SpendWise AI is to help developers and businesses make informed decisions about LLM usage by providing cost estimation, model comparisons, and AI-powered optimization recommendations.
-
-👩‍💻 Project Status
-
-Core features implemented and deployed on Vercel.
-
----
-
-SpendWise AI – Make Smarter AI Spending Decisions.
+1. **Deterministic browser cost engine instead of AI-generated prices:** calculations are repeatable and do not require an LLM call per report. The modeled savings depend on entered workload values and fixed optimization assumptions; the app does not actually route provider traffic.
+2. **Static in-code model catalog instead of live price lookups:** calculations remain available without provider API calls and use a consistent catalog snapshot, but prices can become outdated and require code updates.
+3. **Optional Gemini extraction plus manual entry:** natural-language intake can reduce form entry, while schema validation and a manual fallback keep the calculator usable when AI is unavailable. Extraction adds external-service latency and cost, and inferred fields require user review.
+4. **Browser `localStorage` instead of a report database:** this avoids a persistence backend for the demo, but saved workloads/reports are browser-specific and the generated report ID is not a server-backed public link.
+5. **Static Vercel frontend with a small serverless intake API instead of a full backend:** this keeps deployment and hosting simple for the current workload. The rate-limit and AI-budget state is not globally shared across serverless instances, and the app has no durable report store.

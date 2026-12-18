@@ -1,30 +1,39 @@
-# Landing Copy
+# Landing Page Copy
 
 ## Hero
 
-**Headline:** Find the cheapest model that passes.
+**Headline:** Estimate and Compare Your LLM Costs
 
-**Subheadline:** See what your LLM workload costs today, what could be optimized, and exactly which pricing levers reduce the bill.
+**Subheadline:** Compare monthly model costs using your workload and transparent assumptions—before changing providers.
 
-**Primary CTA:** Calculate my savings
+**Primary call to action:** Calculate my estimate
 
-## Social proof
+## Mocked social proof
 
-Mocked: “We found more savings in our caching and batch traffic than in model selection alone.” — Engineering Lead, B2B SaaS (mocked placeholder)
+**MOCKED PLACEHOLDER — not a real customer testimonial, quote, or result. Replace only with verified, permissioned evidence.**
 
-## FAQ
+> “[Add an approved customer quote here.]”
+>
+> — [Name, role, and company; placeholder only]
 
-**Is my data stored?**  
-In the local demo, workload and lead details use browser storage and are not sent to a production backend. A production launch must clearly disclose storage and deletion controls.
+## Frequently asked questions
 
-**How accurate is this?**  
-The calculator uses the catalog prices and assumptions published in `PRICING_SOURCES.md`. It is an estimate, not a guarantee, and quality varies by prompt and task.
+**Is my data stored?**
 
-**Do I need an account?**  
-No. A report can be calculated without login.
+In the current demo, workload fields, saved reports, and email/company details are stored in this browser's local storage; the report-saving flow does not use a server-side report database. If you choose plain-English AI intake, your description is sent to the intake API and Google Gemini to extract workload fields. Avoid entering secrets or sensitive information. Clear this site's browser data to remove locally stored entries.
 
-**Does the tool use AI for cost calculation?**  
-No. An optional LLM may extract workload fields; all model math and recommendations are deterministic code.
+**How accurate is this?**
 
-**Can I save or share a report?**  
-The demo stores a report locally and generates a demo URL. Production sharing requires server-side storage and a public, privacy-scrubbed report route.
+Results are estimates based on the workload values you enter, the app's static model-price catalog, and stated assumptions for caching, batch, routing, and committed capacity. Prices and provider terms can change, and actual bills may include factors the estimate does not model. Check the linked pricing sources and verify current terms before making a purchasing decision; savings are not guaranteed.
+
+**How are costs and recommendations calculated?**
+
+The cost engine applies catalog input/output prices to your monthly request and token estimates, then compares eligible models and applies its documented optimization assumptions. The result is a scenario to evaluate, not a provider quote.
+
+**Does AI calculate my costs?**
+
+No. Optional Gemini intake extracts workload fields from a description; review and edit inferred fields before calculating. Deterministic application code calculates costs and recommendations.
+
+**Can I save or share a report?**
+
+The demo can save a report and contact details in this browser. Although it displays a URL with a report ID, there is no server-backed public report route, so the link is not a reliable way to share or retrieve a report on another device. Do not treat it as a private or portable report.

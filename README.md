@@ -4,7 +4,7 @@ SpendWise AI estimates monthly LLM API costs from workload assumptions, compares
 
 ## Demo video
 
-**Pending:** Add the demo video link here after recording; no demo video is available yet.
+[Watch the demo video on Google Drive](https://drive.google.com/file/d/109Qekxwny3lhTfS8RTgxCVRYfaSaR5eT/view?usp=drive_link)
 
 ## Screenshots
 

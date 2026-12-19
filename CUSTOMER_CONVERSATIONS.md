@@ -1,46 +1,68 @@
 # Customer Conversations
 
-## Interview evidence status
+## Status
 
-No real interview evidence is recorded yet. The assignment calls for three interviews with people who currently pay for LLM APIs. Do not treat the templates below as completed interviews. Conduct each conversation, obtain consent for any identifying details and quotations, and enter only information the participant actually provided. Do not estimate undisclosed spend or paraphrase text as a direct quote.
-
-For monthly spend, record the participant's stated amount or stated range and note the period/currency. If they do not disclose it, write “Not disclosed.” For every product change, record what actually changed (or that no change was made) and why; do not pre-fill a hypothetical change as an outcome.
+All three interviews remain pending. No interview evidence has been fabricated; the sections below are templates, not records of conversations. After speaking with a current LLM API payer, record only participant-provided details and exact quotes. If monthly spend is not disclosed, write “Not disclosed.”
 
 ## Interview 1 — NOT CONDUCTED
 
-- Participant name or consented identifier: `[TO COMPLETE]`
-- Interview date and duration: `[TO COMPLETE]`
-- Role and responsibilities: `[TO COMPLETE]`
-- Company stage: `[TO COMPLETE]`
-- Monthly LLM API spend, as stated by participant (amount/range, currency, period): `[TO COMPLETE; if not disclosed, write “Not disclosed”]`
-- Direct quote 1 (verbatim): `[TO COMPLETE]`
-- Direct quote 2 (verbatim): `[TO COMPLETE]`
-- Direct quote 3 (verbatim): `[TO COMPLETE]`
-- Surprising statement (quote or clearly labeled summary): `[TO COMPLETE]`
-- Resulting product change (implemented/planned/no change) and rationale: `[TO COMPLETE AFTER INTERVIEW]`
+### Participant and context
+
+- Consented name or identifier: `[Pending]`
+- Interview date and duration: `[Pending]`
+- Role and responsibilities: `[Pending]`
+- Company stage: `[Pending]`
+- Monthly LLM API spend (participant-stated amount or range, currency, and period): `[Pending]`
+
+### Conversation notes
+
+- Direct quote 1 (verbatim): `[Pending]`
+- Direct quote 2 (verbatim): `[Pending]`
+- Direct quote 3 (verbatim): `[Pending]`
+- Surprising statement (verbatim quote or clearly labeled summary): `[Pending]`
+
+### Product response
+
+- Resulting product change (implemented, planned, or no change) and rationale: `[Pending after interview]`
 
 ## Interview 2 — NOT CONDUCTED
 
-- Participant name or consented identifier: `[TO COMPLETE]`
-- Interview date and duration: `[TO COMPLETE]`
-- Role and responsibilities: `[TO COMPLETE]`
-- Company stage: `[TO COMPLETE]`
-- Monthly LLM API spend, as stated by participant (amount/range, currency, period): `[TO COMPLETE; if not disclosed, write “Not disclosed”]`
-- Direct quote 1 (verbatim): `[TO COMPLETE]`
-- Direct quote 2 (verbatim): `[TO COMPLETE]`
-- Direct quote 3 (verbatim): `[TO COMPLETE]`
-- Surprising statement (quote or clearly labeled summary): `[TO COMPLETE]`
-- Resulting product change (implemented/planned/no change) and rationale: `[TO COMPLETE AFTER INTERVIEW]`
+### Participant and context
+
+- Consented name or identifier: `[Pending]`
+- Interview date and duration: `[Pending]`
+- Role and responsibilities: `[Pending]`
+- Company stage: `[Pending]`
+- Monthly LLM API spend (participant-stated amount or range, currency, and period): `[Pending]`
+
+### Conversation notes
+
+- Direct quote 1 (verbatim): `[Pending]`
+- Direct quote 2 (verbatim): `[Pending]`
+- Direct quote 3 (verbatim): `[Pending]`
+- Surprising statement (verbatim quote or clearly labeled summary): `[Pending]`
+
+### Product response
+
+- Resulting product change (implemented, planned, or no change) and rationale: `[Pending after interview]`
 
 ## Interview 3 — NOT CONDUCTED
 
-- Participant name or consented identifier: `[TO COMPLETE]`
-- Interview date and duration: `[TO COMPLETE]`
-- Role and responsibilities: `[TO COMPLETE]`
-- Company stage: `[TO COMPLETE]`
-- Monthly LLM API spend, as stated by participant (amount/range, currency, period): `[TO COMPLETE; if not disclosed, write “Not disclosed”]`
-- Direct quote 1 (verbatim): `[TO COMPLETE]`
-- Direct quote 2 (verbatim): `[TO COMPLETE]`
-- Direct quote 3 (verbatim): `[TO COMPLETE]`
-- Surprising statement (quote or clearly labeled summary): `[TO COMPLETE]`
-- Resulting product change (implemented/planned/no change) and rationale: `[TO COMPLETE AFTER INTERVIEW]`
+### Participant and context
+
+- Consented name or identifier: `[Pending]`
+- Interview date and duration: `[Pending]`
+- Role and responsibilities: `[Pending]`
+- Company stage: `[Pending]`
+- Monthly LLM API spend (participant-stated amount or range, currency, and period): `[Pending]`
+
+### Conversation notes
+
+- Direct quote 1 (verbatim): `[Pending]`
+- Direct quote 2 (verbatim): `[Pending]`
+- Direct quote 3 (verbatim): `[Pending]`
+- Surprising statement (verbatim quote or clearly labeled summary): `[Pending]`
+
+### Product response
+
+- Resulting product change (implemented, planned, or no change) and rationale: `[Pending after interview]`
